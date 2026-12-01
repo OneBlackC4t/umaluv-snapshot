@@ -204,6 +204,7 @@
     const puzzleCanvas = document.getElementById('puzzle-canvas');
     const previewWrapper = document.getElementById('preview-wrapper');
     const previewImage = document.getElementById('preview-image');
+    const previewToggle = document.getElementById('preview-toggle');
 
     moveCount = 0;
     timerCount = 0;
