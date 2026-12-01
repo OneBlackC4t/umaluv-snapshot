@@ -150,6 +150,7 @@ nav a:hover, nav a:focus-visible {
 .gallery-intro { margin: 0 0 1.5rem; }
 
 .gallery-grid {
+  display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.5rem;
 }
