@@ -141,6 +141,8 @@
     const detailPrice = document.getElementById('detail-price');
     const detailManifold = document.getElementById('detail-manifold');
     const detailImage = document.getElementById('detail-image');
+    const detailSection = document.getElementById('detail');
+    const closeDetailBtn = document.getElementById('close-detail');
 
     detailName.textContent = item.title;
     detailPrice.textContent = formatPrice(item.priceEth);
@@ -158,12 +160,15 @@
   }
 
   function closeDetail() {
+    const detailSection = document.getElementById('detail');
+
     detailSection.hidden = true;
   }
 
   const closeDetailBtn = document.getElementById('close-detail');
   const detailSection = document.getElementById('detail');
   closeDetailBtn.addEventListener('click', closeDetail);
+
   detailSection.addEventListener('click', e => {
     if (e.target === detailSection) closeDetail();
   });
@@ -192,7 +197,13 @@
     const parts = difficultySelect.value.split('x');
     puzzleCols = parseInt(parts[0], 10);
     puzzleRows = parseInt(parts[1], 10);
-    const startPuzzleBtn = document.getElementById('start-puzzle-btn')
+    const startPuzzleBtn = document.getElementById('start-puzzle-btn');
+    const moveCounter = document.getElementById('move-counter');
+    const timerDisplay = document.getElementById('timer');
+    const celebration = document.getElementById('celebration');
+    const puzzleCanvas = document.getElementById('puzzle-canvas');
+    const previewWrapper = document.getElementById('preview-wrapper');
+    const previewImage = document.getElementById('preview-image');
 
     moveCount = 0;
     timerCount = 0;
@@ -425,6 +436,7 @@
   }
 
   function checkWin() {
+    const celebration = document.getElementById('celebration');
     const allCorrect = pieces.every(piece => {
       return Math.abs(piece.currentLeft - piece.originalLeft) < 2 &&
         Math.abs(piece.currentTop - piece.originalTop) < 2;
@@ -482,6 +494,7 @@
     const startPuzzleBtn = document.getElementById('start-puzzle-btn');
     const restartPuzzleBtn = document.getElementById('restart-puzzle-btn');
     const previewToggle = document.getElementById('preview-toggle');
+    const previewWrapper = document.getElementById('preview-wrapper');
     const puzzleCanvas = document.getElementById('puzzle-canvas');
     const copyAddressBtn = document.getElementById('copy-address-btn');
     const contractAddress = document.getElementById('contract-address');
