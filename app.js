@@ -254,7 +254,7 @@
 
   function startTimer() {
     const timerDisplay = document.getElementById('timer');
-    
+
     if (timerInterval) clearInterval(timerInterval);
     timerInterval = setInterval(() => {
       timerCount++;
@@ -404,6 +404,7 @@
     selectedPiece.style.cursor = 'grab';
     selectedPiece.style.zIndex = '';
 
+    const moveCounter = document.getElementById('move-counter');
     const puzzleCanvas = document.getElementById('puzzle-canvas');
     const rect = selectedPiece.getBoundingClientRect();
     const containerRect = puzzleCanvas.parentElement.getBoundingClientRect();
