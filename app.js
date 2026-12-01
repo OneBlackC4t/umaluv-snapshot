@@ -202,6 +202,7 @@
     const timerDisplay = document.getElementById('timer');
     const celebration = document.getElementById('celebration');
     const puzzleCanvas = document.getElementById('puzzle-canvas');
+    const puzzleCanvasArea = document.getElementById('puzzle-area');
     const previewWrapper = document.getElementById('preview-wrapper');
     const previewImage = document.getElementById('preview-image');
     const previewToggle = document.getElementById('preview-toggle');
@@ -267,7 +268,7 @@
   }
 
   function initPuzzleCanvas(img) {
-    const canvas = puzzleCanvas;
+    const canvas = document.getElementById('puzzle-canvas');
     const ctx = canvas.getContext('2d');
     const dpr = window.devicePixelRatio || 1;
     const displayWidth = canvas.clientWidth;
@@ -343,6 +344,7 @@
   }
 
   function shufflePieces() {
+    const puzzleCanvas = document.getElementById('puzzle-canvas');
     const container = puzzleCanvas.parentElement;
     const shuffled = pieces.slice();
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -380,6 +382,7 @@
   function moveDrag(e) {
     if (!isDragging || !selectedPiece) return;
     e.preventDefault();
+    const puzzleCanvas = document.getElementById('puzzle-canvas');
     const pos = getClientPosition(e);
     let containerRect = puzzleCanvas.parentElement.getBoundingClientRect();
     let left = pos.x - containerRect.left - offsetX;
@@ -399,6 +402,7 @@
     selectedPiece.style.cursor = 'grab';
     selectedPiece.style.zIndex = '';
 
+    const puzzleCanvas = document.getElementById('puzzle-canvas');
     const rect = selectedPiece.getBoundingClientRect();
     const containerRect = puzzleCanvas.parentElement.getBoundingClientRect();
     const centerX = rect.left - containerRect.left + selectedPiece.width / 2;
@@ -452,6 +456,16 @@
   }
 
   function resetPuzzle() {
+    const puzzleCanvas = document.getElementById('puzzle-canvas');
+    const previewWrapper = document.getElementById('preview-wrapper');
+    const previewImage = document.getElementById('preview-image');
+    const artworkSelect = document.getElementById('artwork-select');
+    const difficultySelect = document.getElementById('difficulty-select');
+    const startPuzzleBtn = document.getElementById('start-puzzle-btn');
+    const moveCounter = document.getElementById('move-counter');
+    const timerDisplay = document.getElementById('timer');
+    const celebration = document.getElementById('celebration');
+
     stopTimer();
     timerCount = 0;
     timerDisplay.textContent = '00:00';
