@@ -253,6 +253,8 @@
   }
 
   function startTimer() {
+    const timerDisplay = document.getElementById('timer');
+    
     if (timerInterval) clearInterval(timerInterval);
     timerInterval = setInterval(() => {
       timerCount++;
