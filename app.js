@@ -187,9 +187,12 @@
   function startPuzzle() {
     const artworkSelect = document.getElementById('artwork-select');
     const slug = artworkSelect.value;
+    const difficultySelect = document.getElementById('difficulty-select');
+    const parts_string = difficultySelect.value;
     const parts = difficultySelect.value.split('x');
     puzzleCols = parseInt(parts[0], 10);
     puzzleRows = parseInt(parts[1], 10);
+    const startPuzzleBtn = document.getElementById('start-puzzle-btn')
 
     moveCount = 0;
     timerCount = 0;
